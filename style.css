@@ -1,0 +1,286 @@
+/* Prince Upload : site public (page d'accueil, confidentialité, conditions).
+   Mêmes couleurs que l'appli (app/Sources/PrinceUpload/Theme.swift) : graphite en paliers,
+   un seul accent orange « voyant », réservé à ce qui tombe sur le temps. Aucune police externe, aucun cookie. */
+
+:root {
+  color-scheme: dark;
+  --fond: #0c0c0e;
+  --panneau: #161618;
+  --surface: #1f1f22;
+  --trait: rgba(255, 255, 255, 0.09);
+  --texte: #f2f2f4;
+  --corps: #cfcfd4;
+  --discret: #9a9aa2;
+  --voyant: #ff9f0a;
+  --principal: #ededef;
+  --principal-texte: #111113;
+  --mesure: 66ch;
+  --police: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--corps);
+  font: 17px/1.6 var(--police);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+}
+.lien-evitement:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 1;
+  padding: 8px 12px;
+  background: var(--principal);
+  color: var(--principal-texte);
+  border-radius: 8px;
+}
+
+.cadre {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* En-tête : le nom de l'appli et son voyant */
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 0;
+}
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--texte);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+}
+.marque img { width: 32px; height: 32px; border-radius: 8px; }
+.voyant {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--voyant);
+  box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.16);
+}
+.langue {
+  color: var(--discret);
+  font-size: 15px;
+}
+
+/* Liens et focus */
+a {
+  color: var(--texte);
+  text-decoration-color: rgba(255, 159, 10, 0.55);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover { color: var(--voyant); }
+a:focus-visible {
+  outline: 2px solid var(--voyant);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.langue, .pied a { text-decoration: none; }
+.langue:hover, .pied a:hover { text-decoration: underline; }
+
+/* Page d'accueil */
+.ouverture { padding: 40px 0 0; }
+.ouverture h1 {
+  margin: 0;
+  max-width: 13em;
+  color: var(--texte);
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.chapo {
+  max-width: 36em;
+  margin: 28px 0 0;
+  font-size: 20px;
+  line-height: 1.55;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 36px;
+}
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--principal);
+  color: var(--principal-texte);
+  font-weight: 600;
+  text-decoration: none;
+}
+.bouton:hover { color: var(--principal-texte); background: #ffffff; }
+.note { color: var(--discret); font-size: 15px; margin: 14px 0 0; }
+
+.onde {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 64px 0 8px;
+}
+
+.bloc {
+  padding: 72px 0 0;
+  max-width: 760px;
+}
+.bloc h2 {
+  margin: 0 0 20px;
+  color: var(--texte);
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.bloc p { margin: 0 0 16px; max-width: var(--mesure); }
+
+.etapes {
+  list-style: none;
+  counter-reset: etape;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+}
+.etapes li {
+  counter-increment: etape;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  max-width: var(--mesure);
+}
+.etapes li::before {
+  content: counter(etape);
+  color: var(--discret);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.etapes strong { color: var(--texte); display: block; }
+
+/* Tableau des autorisations */
+.autorisations {
+  width: 100%;
+  margin: 8px 0 20px;
+  border-collapse: collapse;
+}
+.autorisations th,
+.autorisations td {
+  padding: 16px 0;
+  border-top: 1px solid var(--trait);
+  text-align: left;
+  vertical-align: top;
+}
+.autorisations thead th {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--discret);
+  font-size: 15px;
+  font-weight: 500;
+}
+.autorisations tbody th {
+  width: 38%;
+  padding-right: 24px;
+  color: var(--texte);
+  font-weight: 600;
+}
+.autorisations td { color: var(--corps); }
+code {
+  font-family: var(--code);
+  font-size: 0.82em;
+  color: var(--discret);
+  white-space: nowrap;
+}
+.autorisations code { display: block; margin-top: 4px; font-weight: 400; }
+
+/* Pages de règles */
+.texte {
+  max-width: var(--mesure);
+  padding: 32px 0 24px;
+}
+.texte h1 {
+  margin: 0;
+  color: var(--texte);
+  font-size: clamp(34px, 5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.date { margin: 12px 0 0; color: var(--discret); font-size: 15px; }
+.essentiel {
+  margin: 36px 0 8px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--panneau);
+}
+.essentiel h2 { margin: 0 0 10px; font-size: 19px; }
+.essentiel ul { margin: 0; padding-left: 20px; }
+.essentiel li + li { margin-top: 6px; }
+.texte h2 {
+  margin: 48px 0 12px;
+  color: var(--texte);
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.texte p, .texte ul { margin: 0 0 14px; }
+.texte ul { padding-left: 22px; }
+.texte li + li { margin-top: 8px; }
+.texte strong { color: var(--texte); font-weight: 600; }
+
+/* Pied de page */
+.pied {
+  margin-top: 96px;
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--trait);
+  color: var(--discret);
+  font-size: 15px;
+}
+.pied nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.pied a { color: var(--corps); }
+.pied p { margin: 0; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .cadre { padding: 0 20px; }
+  .entete { padding: 20px 0; }
+  .ouverture { padding-top: 24px; }
+  .chapo { font-size: 18px; }
+  .onde { margin-top: 44px; }
+  .bloc { padding-top: 56px; }
+  .bloc h2 { font-size: 25px; }
+  .autorisations thead { display: none; }
+  .autorisations tr, .autorisations th, .autorisations td { display: block; width: auto; }
+  .autorisations tbody th { padding: 16px 0 4px; }
+  .autorisations td { padding: 0 0 16px; border-top: 0; }
+  .etapes li { grid-template-columns: 32px 1fr; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --corps: #e6e6ea; --discret: #c2c2c8; --trait: rgba(255, 255, 255, 0.22); }
+}
